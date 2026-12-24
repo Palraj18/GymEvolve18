@@ -1,6 +1,5 @@
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
-
 function addToCart(productName, price, productId, quantity) {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
     const productImage = `assets/images/${productId}.jpg`; // Assuming the image filename is the productId (e.g., product1.jpg)
     
     const existingProductIndex = cart.findIndex(item => item.productId === productId);
