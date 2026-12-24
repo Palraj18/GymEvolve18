@@ -5,13 +5,23 @@ function addToCart(productName, price, productId, quantity) {
     
     const existingProductIndex = cart.findIndex(item => item.productId === productId);
 
+    const amount = Number(quantity);
+    if (!Number.isInteger(amount) || amount < 1 || amount > 10) {
+        alert('Enter a whole number from 1 to 10.');
+        return;
+    }
+
     if (existingProductIndex !== -1) {
-        cart[existingProductIndex].quantity += parseInt(quantity);
+        if (cart[existingProductIndex].quantity + amount > 10) {
+            alert('You can have up to 10 of this product in your cart.');
+            return;
+        }
+        cart[existingProductIndex].quantity += amount;
     } else {
         cart.push({
             productName: productName,
             price: price,
-            quantity: parseInt(quantity),
+            quantity: amount,
             productId: productId,
             image: productImage // Storing the image path
         });
