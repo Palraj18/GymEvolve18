@@ -11,40 +11,54 @@ function renderCartItems() {
     // If the cart is empty, display a message
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
-        totalPriceContainer.innerHTML = 'Total Price: $0.00';
+        totalItemsElement.textContent = '0';
+        totalPriceContainer.textContent = '0.00';
         return;
     }
     let totalItems = 0;
     let totalPrice = 0;
 
     cart.forEach(item => {
-        
-
         const cartItemElement = document.createElement('div');
         cartItemElement.classList.add('cart-item');
-        cartItemElement.innerHTML = `
-            <img src="${item.image}" alt="${item.productName}">
-            <div class="cart-item-details">
-                <h3>${item.productName}</h3>
-                <p>Price: $${item.price}</p>
-            </div>
-            <div class="cart-item-quantity">
-                <input 
-                    type="number" 
-                    value="${item.quantity}" 
-                    min="1" 
-                    max="10" 
-                    data-product-id="${item.productId}" 
-                    class="quantity-input">
-            </div>
-            <button class="remove-item" data-product-id="${item.productId}">Remove</button>
-        `;
+        // Keep persisted values out of the HTML parser.
+        const image = document.createElement('img');
+        image.src = item.image;
+        image.alt = item.productName;
+
+        const details = document.createElement('div');
+        details.className = 'cart-item-details';
+        const name = document.createElement('h3');
+        name.textContent = item.productName;
+        const price = document.createElement('p');
+        price.textContent = 'Price: $' + item.price;
+        details.append(name, price);
+
+        const controls = document.createElement('div');
+        controls.className = 'cart-item-quantity';
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.min = '1';
+        input.max = '10';
+        input.value = item.quantity;
+        input.dataset.productId = item.productId;
+        input.className = 'quantity-input';
+        input.setAttribute('aria-label', 'Quantity for ' + item.productName);
+        controls.appendChild(input);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-item';
+        remove.dataset.productId = item.productId;
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', 'Remove ' + item.productName);
+        cartItemElement.append(image, details, controls, remove);
         cartItemsContainer.appendChild(cartItemElement);
         totalItems += item.quantity;
         totalPrice += item.price * item.quantity;
     });
     totalItemsElement.textContent = totalItems;
-    totalPriceContainer.innerHTML = `Total Price: $${totalPrice.toFixed(2)}`;
+    totalPriceContainer.textContent = totalPrice.toFixed(2);
 
     // Attach event listeners for quantity changes and removal
     attachEventListeners();
@@ -73,7 +87,12 @@ function attachEventListeners() {
 function updateQuantity(productId, newQuantity) {
     const item = cart.find(item => item.productId === productId);
     if (item) {
-        item.quantity = parseInt(newQuantity, 10) || 1; // Ensure quantity is an integer >= 1
+        const quantity = Number(newQuantity);
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+            renderCartItems();
+            return;
+        }
+        item.quantity = quantity;
         localStorage.setItem('cart', JSON.stringify(cart));
         renderCartItems();
     }
