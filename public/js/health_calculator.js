@@ -4,26 +4,34 @@ document.getElementById("healthCalculatorForm").addEventListener("submit", funct
     // Get user inputs
     const weight = parseFloat(document.getElementById("weight").value);
     const height = parseFloat(document.getElementById("height").value);
-    const age = parseInt(document.getElementById("age").value);
+    const age = Number(document.getElementById("age").value);
     const gender = document.getElementById("gender").value;
 
     // Check if inputs are valid
-    if (isNaN(weight) || isNaN(height) || isNaN(age)) {
+    const results = document.getElementById("results");
+    results.textContent = "";
+    if (![weight, height, age].every(value => Number.isFinite(value) && value > 0) || !Number.isInteger(age)) {
         alert("Please fill out all fields correctly.");
+        return;
+    }
+
+    if (age < 20) {
+        results.textContent = "This calculator uses adult BMI categories for ages 20 and older.";
         return;
     }
 
     // Calculate BMI
     const heightInMeters = height / 100; // Convert height from cm to meters
-    const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+    const rawBMI = weight / (heightInMeters * heightInMeters);
+    const bmi = rawBMI.toFixed(2);
 
-    // Determine BMI category
-    let bmiCategory = '';
-    if (bmi < 18.5) {
+    // https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html
+    let bmiCategory;
+    if (rawBMI < 18.5) {
         bmiCategory = 'Underweight';
-    } else if (bmi >= 18.5 && bmi < 24.9) {
-        bmiCategory = 'Normal weight';
-    } else if (bmi >= 25 && bmi < 29.9) {
+    } else if (rawBMI < 25) {
+        bmiCategory = 'Healthy weight';
+    } else if (rawBMI < 30) {
         bmiCategory = 'Overweight';
     } else {
         bmiCategory = 'Obesity';
@@ -41,31 +49,12 @@ document.getElementById("healthCalculatorForm").addEventListener("submit", funct
     const activityFactor = 1.55; // Assuming moderate activity level
     const tdee = (bmr * activityFactor).toFixed(2);
 
-    // Log the values for debugging purposes
-    console.log('Weight:', weight);
-    console.log('Height:', height);
-    console.log('BMI:', bmi);
-    console.log('TDEE:', tdee);
-
-    // Calculate Healthy Weight Range (18.5 to 24.9 BMI)
-    const healthyWeightMin = calculateHealthyWeight(height);
-    const healthyWeightMax = calculateHealthyWeight(height, true);
-
-    // Display the results
-    document.getElementById("results").innerHTML = `
-        <h3>Your Health Results</h3>
+    results.innerHTML = `
+        <h3>Adult estimates</h3>
         <p><strong>BMI:</strong> ${bmi} (${bmiCategory})</p>
-        <p><strong>Daily Caloric Needs (TDEE):</strong> ${tdee} kcal</p>
-        <p><strong>Healthy Weight Range:</strong> ${healthyWeightMin} kg - ${healthyWeightMax} kg</p>
+        <p>BMI is a screening measure. Categories use the unrounded value.</p>
+        <p><strong>Estimated TDEE (moderate activity):</strong> ${tdee} kcal/day</p>
+        <p><strong>Healthy weight BMI interval:</strong> 18.5 to below 25
+        (approximately ${(18.5 * heightInMeters ** 2).toFixed(1)} kg to below ${(25 * heightInMeters ** 2).toFixed(1)} kg at this height).</p>
     `;
 });
-
-// Function to calculate healthy weight range based on BMI of 18.5 to 24.9
-function calculateHealthyWeight(height, isMax = false) {
-    const bmiMin = 18.5;
-    const bmiMax = 24.9;
-    const heightInMeters = height / 100;
-    const weightMin = (bmiMin * (heightInMeters * heightInMeters)).toFixed(1);
-    const weightMax = (bmiMax * (heightInMeters * heightInMeters)).toFixed(1);
-    return isMax ? weightMax : weightMin;
-}
