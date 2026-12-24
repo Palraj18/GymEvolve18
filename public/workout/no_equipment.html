@@ -176,21 +176,21 @@
     <div class="container">
         <h1 class="header-title">Workout without Equipment</h1>
 
-        <h2>Select Your Fitness Level</h2>
+        <h2><label for="fitnessLevel">Select Your Fitness Level</label></h2>
         <select id="fitnessLevel" onchange="updateWorkoutPlan()">
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
         </select>
 
-        <h2>Select Workout Type</h2>
+        <h2><label for="workoutType">Select Workout Type</label></h2>
         <select id="workoutType" onchange="updateWorkoutPlan()">
             <option value="fullBody">Full Body Workout</option>
             <option value="muscleBuilding">Muscle Building (Hypertrophy)</option>
             <option value="fatLoss">Fat Loss (Cutting)</option>
         </select>
 
-        <div id="workoutPlan"></div>
+        <div id="workoutPlan" aria-live="polite"></div>
         <button class="btn" onclick="updateWorkoutPlan()">Update Plan</button>
     </div>
 
@@ -221,12 +221,12 @@
                         <div class="workout-card">
                             <h4>1. Bodyweight Squats</h4>
                             <p>3 sets of 12 reps</p>
-                             <iframe src="https://www.youtube.com/embed/aFYwHyS3mrw?si=RuOu7yquFyqvp9E8" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Bodyweight Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/aFYwHyS3mrw?si=RuOu7yquFyqvp9E8" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Push-ups</h4>
                             <p>3 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/HCapLWaJ_qY?si=zauWelqq5sQAopT6" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/HCapLWaJ_qY?si=zauWelqq5sQAopT6" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     muscleBuilding: ` 
@@ -235,12 +235,12 @@
                         <div class="workout-card">
                             <h4>1. Incline Push-ups</h4>
                             <p>3 sets of 12 reps</p>
-                             <iframe src="https://www.youtube.com/embed/Mc-Kdwnx_M8?si=6h4jUSyNzvatqWYJ" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Incline Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/Mc-Kdwnx_M8?si=6h4jUSyNzvatqWYJ" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Bulgarian Split Squats</h4>
                             <p>3 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/JkcaIA7LdEw?si=VlJjDwXTNp2EC3Uc" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Bulgarian Split Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/JkcaIA7LdEw?si=VlJjDwXTNp2EC3Uc" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     fatLoss: ` 
@@ -249,12 +249,12 @@
                         <div class="workout-card">
                             <h4>1. Jumping Jacks</h4>
                             <p>3 sets of 30 seconds</p>
-                             <iframe src="https://www.youtube.com/embed/c4DAnQ6DtF8?si=PYSOmQLQaao-sgAn" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Jumping Jacks demonstration" loading="lazy" src="https://www.youtube.com/embed/c4DAnQ6DtF8?si=PYSOmQLQaao-sgAn" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Burpees</h4>
                             <p>3 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/myFyP5gr4_s?si=Wgeup5h0BYGm8u6q" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Burpees demonstration" loading="lazy" src="https://www.youtube.com/embed/myFyP5gr4_s?si=Wgeup5h0BYGm8u6q" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `
                 },
@@ -265,12 +265,12 @@
                         <div class="workout-card">
                             <h4>1. Jump Squats</h4>
                             <p>4 sets of 12 reps</p>
-                             <iframe src="https://www.youtube.com/embed/CVaEhXotL7M?si=m2waiD8Zv8KEblQ3" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Jump Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/CVaEhXotL7M?si=m2waiD8Zv8KEblQ3" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Decline Push-ups</h4>
                             <p>4 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/uKgZVPnclAs?si=gElWgG9CeHYMDFUB" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Decline Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/uKgZVPnclAs?si=gElWgG9CeHYMDFUB" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     muscleBuilding: ` 
@@ -279,12 +279,12 @@
                         <div class="workout-card">
                             <h4>1. Pistol Squats</h4>
                             <p>4 sets of 8 reps</p>
-                             <iframe src="https://www.youtube.com/embed/AF3rz1fOIFk?si=AwrxgT46slk45I5K" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Pistol Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/AF3rz1fOIFk?si=AwrxgT46slk45I5K" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Diamond Push-ups</h4>
                             <p>4 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/PPTj-MW2tcs?si=IbxX1PJkD9FMvu7O" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Diamond Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/PPTj-MW2tcs?si=IbxX1PJkD9FMvu7O" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     fatLoss: ` 
@@ -293,12 +293,12 @@
                         <div class="workout-card">
                             <h4>1. High Knees</h4>
                             <p>4 sets of 40 seconds</p>
-                             <iframe src="https://www.youtube.com/embed/ZZZoCNMU48U?si=Ku4IOhk3rSopbriY" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="High Knees demonstration" loading="lazy" src="https://www.youtube.com/embed/ZZZoCNMU48U?si=Ku4IOhk3rSopbriY" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Jump Lunges</h4>
                             <p>4 sets of 15 reps</p>
-                             <iframe src="https://www.youtube.com/embed/cIkkHg8YZQU?si=2Ftj1mbDXXwCoaks" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Jump Lunges demonstration" loading="lazy" src="https://www.youtube.com/embed/cIkkHg8YZQU?si=2Ftj1mbDXXwCoaks" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `
                 },
@@ -309,12 +309,12 @@
                         <div class="workout-card">
                             <h4>1. Pistol Squats</h4>
                             <p>5 sets of 15 reps</p>
-                             <iframe src="https://www.youtube.com/embed/iDH79thBFTQ?si=bVIkfEr33bt5NTzB" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Pistol Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/iDH79thBFTQ?si=bVIkfEr33bt5NTzB" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Handstand Push-ups</h4>
                             <p>5 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/gSjHRuRQ4hk?si=mwLabT11K3wRkJS-" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Handstand Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/gSjHRuRQ4hk?si=mwLabT11K3wRkJS-" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     muscleBuilding: ` 
@@ -323,12 +323,12 @@
                         <div class="workout-card">
                             <h4>1. One-Legged Squats</h4>
                             <p>5 sets of 12 reps</p>
-                             <iframe src="https://www.youtube.com/embed/9_Ca2YRRdtE?si=_qRdVHH2AwJbj7Wx" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="One-Legged Squats demonstration" loading="lazy" src="https://www.youtube.com/embed/9_Ca2YRRdtE?si=_qRdVHH2AwJbj7Wx" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Archer Push-ups</h4>
                             <p>5 sets of 8 reps</p>
-                             <iframe src="https://www.youtube.com/embed/5vdnG-zEGLs?si=Xp8-pX2btMG_lz9E" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Archer Push-ups demonstration" loading="lazy" src="https://www.youtube.com/embed/5vdnG-zEGLs?si=Xp8-pX2btMG_lz9E" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `,
                     fatLoss: ` 
@@ -337,12 +337,12 @@
                         <div class="workout-card">
                             <h4>1. Burpee Box Jumps</h4>
                             <p>5 sets of 10 reps</p>
-                             <iframe src="https://www.youtube.com/embed/HWkusQYVQAo?si=TBTPuv6QK4e9nYOr" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Burpee Box Jumps demonstration" loading="lazy" src="https://www.youtube.com/embed/HWkusQYVQAo?si=TBTPuv6QK4e9nYOr" frameborder="0" allowfullscreen></iframe>
                         </div>
                         <div class="workout-card">
                             <h4>2. Mountain Climbers</h4>
                             <p>5 sets of 45 seconds</p>
-                             <iframe src="https://www.youtube.com/embed/IzNHN06_sJ0?si=tQpn4Tx2qtdP_vfR" frameborder="0" allowfullscreen></iframe>
+                             <iframe title="Mountain Climbers demonstration" loading="lazy" src="https://www.youtube.com/embed/IzNHN06_sJ0?si=tQpn4Tx2qtdP_vfR" frameborder="0" allowfullscreen></iframe>
                         </div>
                     `
                 }
@@ -351,6 +351,7 @@
             workoutContent = workouts[level][workoutType];
             workoutPlan.innerHTML = workoutContent;
         }
+        updateWorkoutPlan();
     </script>
 
 </body>
