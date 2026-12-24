@@ -1,0 +1,11 @@
+# Local development state
+.git
+.idea
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+
+# Dependencies installed locally
+**/node_modules
+**/vendor
