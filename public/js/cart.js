@@ -1,8 +1,11 @@
-// Fetch cart items from localStorage
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
+// Read the latest cart before each operation, including after back navigation.
+function readCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
 
 // Function to render cart items
 function renderCartItems() {
+    const cart = readCart();
     const cartItemsContainer = document.getElementById('cart-items');
     const totalItemsElement = document.getElementById('total-items');
     const totalPriceContainer = document.getElementById('total-price');
@@ -85,23 +88,23 @@ function attachEventListeners() {
 
 // Function to update quantity
 function updateQuantity(productId, newQuantity) {
+    const cart = readCart();
     const item = cart.find(item => item.productId === productId);
-    if (item) {
-        const quantity = Number(newQuantity);
-        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
-            renderCartItems();
-            return;
-        }
-        item.quantity = quantity;
-        localStorage.setItem('cart', JSON.stringify(cart));
+    if (!item) return renderCartItems();
+    const quantity = Number(newQuantity);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         renderCartItems();
+        return;
     }
+    item.quantity = quantity;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCartItems();
 }
 
 // Function to remove item from cart
 function removeFromCart(productId) {
     // Remove item from cart array
-    cart = cart.filter(item => item.productId !== productId);
+    const cart = readCart().filter(item => item.productId !== productId);
     
     // Update localStorage
     localStorage.setItem('cart', JSON.stringify(cart));
@@ -115,3 +118,9 @@ function checkout() {
 }
 // Run the renderCartItems function when the page loads
 window.onload = renderCartItems;
+window.onpageshow = event => {
+    if (event.persisted) renderCartItems();
+};
+window.onstorage = event => {
+    if (event.key === 'cart' || event.key === null) renderCartItems();
+};
