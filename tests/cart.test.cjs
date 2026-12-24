@@ -81,3 +81,20 @@ test('product names stay literal and identify both controls', () => {
     assert.equal(controls.children[0]['aria-label'], 'Quantity for ' + name);
     assert.equal(remove['aria-label'], 'Remove ' + name);
 });
+
+
+test('old catalog and cart tabs preserve newer edits to other products', () => {
+    const { load, items, fields } = shop();
+    const first = load('product.js');
+    const second = load('product.js');
+    first.addToCart('Mat', 20, 'mat', 1);
+    const cart = load('cart.js');
+    second.addToCart('Ball', 5, 'ball', 2);
+    assert.deepEqual(items().map(item => item.productId), ['mat', 'ball']);
+    cart.updateQuantity('mat', 2);
+    assert.equal(fields['total-price'].textContent, '50.00');
+    first.addToCart('Band', 3, 'band', 1);
+    cart.removeFromCart('mat');
+    assert.deepEqual(items().map(item => item.productId), ['ball', 'band']);
+    assert.equal(fields['total-price'].textContent, '13.00');
+});
